@@ -8,7 +8,7 @@ export const SITE = {
   email: 'sunnatillo19912006@gmail.com',
   github: 'https://github.com/sunnatillo91',
   linkedin: 'https://www.linkedin.com/in/sunnatillo-xayrullayev/',
-  telegram: 'https://t.me/SunnatilloXayrullayev',
+  telegram: '', // masalan: 'https://t.me/your-handle'
   huggingface: '', // masalan: 'https://huggingface.co/your-handle'
   location: { en: 'Navoi, Uzbekistan', uz: "Navoiy, O'zbekiston" },
 };
