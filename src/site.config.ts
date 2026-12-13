@@ -2,6 +2,8 @@
 // Bo'sh qoldirilgan havola saytda ko'rinmaydi.
 export const SITE = {
   name: 'Sunnatillo Khayrullaev',
+  /** Ism tilga qarab: o'zbekcha sahifalarda Xayrullayev */
+  fullName: { en: 'Sunnatillo Khayrullaev', uz: 'Sunnatillo Xayrullayev' },
   shortName: 'Sunnatillo',
   email: 'sunnatillo19912006@gmail.com',
   github: 'https://github.com/sunnatillo91',

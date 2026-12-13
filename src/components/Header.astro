@@ -17,7 +17,7 @@ const isActive = (href: string) => base === href || base.startsWith(href + '/');
 ---
 <header class="site-header">
   <div class="container bar">
-    <a href={localize('/', lang)} class="brand" aria-label={SITE.name}>
+    <a href={localize('/', lang)} class="brand" aria-label={SITE.fullName[lang]}>
       <span class="mark" aria-hidden="true">SK</span>
       <span class="name">{SITE.shortName}</span>
     </a>

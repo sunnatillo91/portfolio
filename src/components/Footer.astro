@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container row">
     <div>
-      <div class="mono">© {year} {SITE.name}</div>
+      <div class="mono">© {year} {SITE.fullName[lang]}</div>
     </div>
     <ul>
       {links.map((l) => <li><a href={l.href} rel="me noopener" target={l.href.startsWith('http') ? '_blank' : undefined}>{l.label}</a></li>)}
