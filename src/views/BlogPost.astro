@@ -15,9 +15,17 @@ const { Content } = await render(post);
       <div class="eyebrow">{formatDate(post.data.date, lang)}</div>
       <h1>{post.data.title}</h1>
       <p class="muted lead">{post.data.description}</p>
-      {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((tg) => <span class="tag">#{tg}</span>)}</div>}
+      <div class="meta-row">
+        {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((tg) => <span class="tag">#{tg}</span>)}</div>}
+        {post.data.linkedin && <a class="li mono" href={post.data.linkedin} target="_blank" rel="noopener">in · {t('blog.linkedin')} ↗</a>}
+      </div>
     </header>
     <div class="prose"><Content /></div>
+    {post.data.linkedin && (
+      <a class="card discuss" href={post.data.linkedin} target="_blank" rel="noopener">
+        <strong>{t('blog.discuss')}</strong><span class="muted mono">linkedin.com ↗</span>
+      </a>
+    )}
   </article>
 </Base>
 <style>
@@ -25,4 +33,9 @@ const { Content } = await render(post);
   .back { text-decoration: none; color: var(--ink-3); }
   header { margin: 28px 0 24px; max-width: 760px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
   .lead { font-size: 1.12rem; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+  .li { color: #0a66c2; text-decoration: none; font-size: 0.8rem; }
+  :global([data-theme='dark']) .li { color: #70b5f9; }
+  .discuss { max-width: 720px; margin-top: 36px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; text-decoration: none; color: var(--ink); }
+  .discuss:hover { border-color: var(--ink-3); color: var(--ink); }
 </style>

@@ -12,6 +12,8 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** LinkedIn'dagi asl post havolasi (bo'lsa) */
+    linkedin: z.string().url().optional(),
   }),
 });
 
