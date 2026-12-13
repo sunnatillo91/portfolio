@@ -45,7 +45,7 @@ export const focus: { title: L; text: L }[] = [
 
 export interface Job {
   role: L;
-  org: string;
+  org: string | L;
   orgUrl?: string;
   period: string;
   points: L[];
@@ -90,8 +90,8 @@ export const experience: Job[] = [
   },
   {
     role: { en: 'AI/ML Engineer (part-time)', uz: 'AI/ML muhandis (yarim stavka)' },
-    org: 'Softex IT',
-    orgUrl: 'https://softex.uz',
+    org: { en: 'Softex LLC', uz: 'Softex MCHJ' },
+    orgUrl: 'https://www.softex.uz/',
     period: '2022 – 2025',
     points: [
       {
@@ -144,3 +144,5 @@ export const spokenLanguages: { name: L; level: L }[] = [
   { name: { en: 'German', uz: 'Nemis' }, level: { en: 'Intermediate (B1)', uz: "O'rta (B1)" } },
   { name: { en: 'Russian', uz: 'Rus' }, level: { en: 'Basic', uz: "Boshlang'ich" } },
 ];
+
+export const orgName = (o: string | L, lang: 'en' | 'uz') => (typeof o === 'string' ? o : o[lang]);

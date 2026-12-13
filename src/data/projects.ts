@@ -242,13 +242,13 @@ export const projects: Project[] = [
     group: 'work',
     mono: 'Wh',
     hue: 160,
-    org: { en: 'Softex IT', uz: 'Softex IT' },
+    org: { en: 'Softex LLC', uz: 'Softex MCHJ' },
     domain: { en: 'Speech recognition', uz: 'Nutqni tanish' },
     tagline: {
       en: 'Fine-tuned OpenAI Whisper for Uzbek speech-to-text in local voice applications.',
       uz: "Mahalliy ovozli ilovalar uchun OpenAI Whisper'ni o'zbekcha nutqni matnga aylantirishga fine-tune qildim.",
     },
-    role: { en: 'AI/ML Engineer (part-time), Softex IT', uz: "AI/ML muhandis (yarim stavka), Softex IT" },
+    role: { en: 'AI/ML Engineer (part-time), Softex LLC', uz: "AI/ML muhandis (yarim stavka), Softex MCHJ" },
     problem: {
       en: 'Off-the-shelf speech models performed poorly on Uzbek, a low-resource language.',
       uz: "Tayyor nutq modellari kam resursli til bo'lgan o'zbek tilida yomon ishlardi.",
@@ -269,13 +269,13 @@ export const projects: Project[] = [
     group: 'archive',
     mono: 'FP',
     hue: 270,
-    org: { en: 'Softex IT', uz: 'Softex IT' },
+    org: { en: 'Softex LLC', uz: 'Softex MCHJ' },
     domain: { en: 'Computer vision', uz: "Kompyuter ko'rish" },
     tagline: {
       en: 'YOLOv5m fine-tuned on ~42,000 annotated floor plans, with a visual error-analysis tool.',
       uz: "~42 000 ta belgilangan uy rejasida fine-tune qilingan YOLOv5m va vizual xatolar tahlili vositasi.",
     },
-    role: { en: 'AI/ML Engineer, Softex IT', uz: 'AI/ML muhandis, Softex IT' },
+    role: { en: 'AI/ML Engineer, Softex LLC', uz: 'AI/ML muhandis, Softex MCHJ' },
     problem: {
       en: 'Extracting room layouts from floor-plan images by hand is slow.',
       uz: "Uy rejasi rasmlaridan xonalar joylashuvini qo'lda ajratib olish sekin.",

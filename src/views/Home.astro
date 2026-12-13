@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { SITE } from '../site.config';
 import { projects } from '../data/projects';
-import { homeMetrics, focus, experience } from '../data/profile';
+import { orgName, homeMetrics, focus, experience } from '../data/profile';
 import { getPosts, formatDate } from '../lib/blog';
 import { localize, useT, type Lang } from '../i18n/ui';
 
@@ -75,7 +75,7 @@ const posts = (await getPosts(lang)).slice(0, 3);
           <li>
             <div class="mono faint period">{j.period}</div>
             <div>
-              <div class="role"><strong>{j.role[lang]}</strong> · {j.orgUrl ? <a href={j.orgUrl} target="_blank" rel="noopener">{j.org}</a> : j.org}</div>
+              <div class="role"><strong>{j.role[lang]}</strong> · {j.orgUrl ? <a href={j.orgUrl} target="_blank" rel="noopener">{orgName(j.org, lang)}</a> : j.org}</div>
               {j.points[0] && <p class="muted">{j.points[0][lang]}</p>}
             </div>
           </li>
