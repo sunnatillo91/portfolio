@@ -69,7 +69,7 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
       <section>
         <h2>{t('cv.education')}</h2>
         {education.map((e) => (
-          <div class="item"><div class="item-head"><strong>{e.title[lang]}</strong><span class="mono faint">{e.period}</span></div><div class="muted">{e.org}</div></div>
+          <div class="item"><div class="item-head"><strong>{e.title[lang]}</strong><span class="mono faint">{e.period}</span></div><div class="muted">{orgName(e.org, lang)}</div></div>
         ))}
       </section>
       <section>

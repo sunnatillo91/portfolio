@@ -133,8 +133,8 @@ export const skills: { group: L; items: string[] }[] = [
   { group: { en: 'Evaluation', uz: 'Baholash' }, items: ['MAPE', 'WER', 'mAP', 'Multiple imputation', 'Time series'] },
 ];
 
-export const education: { title: L; org: string; period: string }[] = [
-  { title: { en: 'Bachelor of Engineering (Mining)', uz: "Muhandislik bakalavri (Kon ishi)" }, org: 'Navoiy State Mining Institute', period: '2013 – 2017' },
+export const education: { title: L; org: string | L; period: string }[] = [
+  { title: { en: 'Bachelor of Engineering (Mining)', uz: "Muhandislik bakalavri (Kon ishi)" }, org: { en: 'Navoi State Mining Institute', uz: 'Navoiy Davlat Konchilik Instituti' }, period: '2013 – 2017' },
   { title: { en: 'Data Science & AI Bootcamp', uz: "Data Science va AI bootcamp" }, org: 'Mohirdev', period: '2024' },
   { title: { en: 'Programming Fundamentals. Python', uz: 'Dasturlash asoslari. Python' }, org: 'Mohirdev', period: '2026' },
 ];
