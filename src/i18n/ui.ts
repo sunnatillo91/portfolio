@@ -13,7 +13,7 @@ export const ui = {
     'hero.role': 'AI/ML Engineer',
     'hero.title': 'I build machine learning systems that run on messy, real-world data.',
     'hero.lead':
-      'Speech analytics for code-switched Uzbek–Russian calls, dynamic pricing for 176,000+ apartments, computer vision for industrial safety. Founder of SuhbatScore.uz. Open to remote roles and relocation to Germany/EU.',
+      'Speech analytics for code-switched Uzbek–Russian calls, dynamic pricing for 176,000+ apartments, computer vision for industrial safety. Founder of SuhbatScore.uz.',
     'hero.cta.projects': 'See projects',
     'hero.cta.contact': 'Get in touch',
     'home.metrics': 'In numbers',
@@ -83,7 +83,7 @@ export const ui = {
     'hero.role': 'AI/ML muhandis',
     'hero.title': "Real hayotdagi chalkash ma'lumotlar ustida ishlaydigan ML tizimlar quraman.",
     'hero.lead':
-      "Aralash o'zbek–rus tilidagi qo'ng'iroqlar uchun nutq tahlili, 176 000+ kvartira uchun dinamik narxlash, sanoat xavfsizligi uchun kompyuter ko'rish. SuhbatScore.uz asoschisi. Masofaviy ish va Germaniya/YeIga ko'chish takliflariga ochiqman.",
+      "Aralash o'zbek–rus tilidagi qo'ng'iroqlar uchun nutq tahlili, 176 000+ kvartira uchun dinamik narxlash, sanoat xavfsizligi uchun kompyuter ko'rish. SuhbatScore.uz asoschisi.",
     'hero.cta.projects': "Loyihalarni ko'rish",
     'hero.cta.contact': "Bog'lanish",
     'home.metrics': 'Raqamlarda',
