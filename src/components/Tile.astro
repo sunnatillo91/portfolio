@@ -1,12 +1,22 @@
 ---
-// Loyiha "logo"si o'rnidagi plitka. Keyin haqiqiy logo qo'shmoqchi bo'lsangiz,
-// public/logos/<slug>.svg qo'yib, shu komponentni <img> bilan almashtirasiz.
-interface Props { mono: string; hue: number; size?: 'sm' | 'lg' }
-const { mono, hue, size = 'sm' } = Astro.props;
+// Loyiha plitkasi: haqiqiy logo bo'lsa logo, bo'lmasa rangli harf-plitka.
+// Yangi logo qo'shish: faylni public/logos/ ga qo'yib, src/data/projects.ts da `logo` maydonini to'ldiring.
+import type { Project } from '../data/projects';
+interface Props { mono: string; hue: number; size?: 'sm' | 'lg'; logo?: Project['logo']; alt?: string }
+const { mono, hue, size = 'sm', logo, alt = '' } = Astro.props;
+const main = logo ? (size === 'sm' && logo.wide ? logo.wide : logo.icon) : undefined;
+const isWide = !!(logo && size === 'sm' && logo.wide);
 ---
-<div class:list={['tile', size]} style={`--h:${hue}`} aria-hidden="true">
-  <span>{mono}</span>
-</div>
+{logo ? (
+  <div class:list={['tile', 'logo', size, `bg-${logo.bg}`, { wide: isWide }]}>
+    <img class="l-light" src={main} alt={alt} loading="lazy" decoding="async" />
+    {logo.iconDark && !isWide && <img class="l-dark" src={logo.iconDark} alt={alt} loading="lazy" decoding="async" />}
+  </div>
+) : (
+  <div class:list={['tile', size]} style={`--h:${hue}`} aria-hidden="true">
+    <span>{mono}</span>
+  </div>
+)}
 <style>
   .tile {
     --h: 20;
@@ -20,8 +30,20 @@ const { mono, hue, size = 'sm' } = Astro.props;
     font-weight: 600;
     letter-spacing: -0.03em;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+    overflow: hidden;
   }
   .sm { width: 100%; aspect-ratio: 16 / 7; font-size: 2.4rem; }
   .lg { width: 96px; height: 96px; font-size: 1.9rem; border-radius: 18px; }
+
+  .logo { position: relative; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .logo img { position: absolute; inset: 0; margin: auto; display: block; object-fit: contain; width: 70%; height: 70%; }
+  .logo.sm img { height: 60%; width: 80%; }
+  .logo.sm.wide img { height: 76%; width: 86%; }
+  .logo.lg.bg-light img { width: 84%; height: 84%; }
+  .l-dark { display: none !important; }
+  :global([data-theme='dark']) .bg-theme { background: #12161f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+  :global([data-theme='dark']) .bg-theme .l-light { display: none; }
+  :global([data-theme='dark']) .bg-theme .l-dark { display: block !important; }
+
   @media (max-width: 640px) { .lg { width: 72px; height: 72px; font-size: 1.5rem; } }
 </style>

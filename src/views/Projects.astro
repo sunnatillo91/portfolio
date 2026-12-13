@@ -36,7 +36,7 @@ const byGroup = groups
     <div class="container grid">
       {projects.map((p) => (
         <a class="card mini" href={`#${p.slug}`}>
-          <Tile mono={p.mono} hue={p.hue} />
+          <Tile mono={p.mono} hue={p.hue} logo={p.logo} alt={`${p.title} logo`} />
           <div class="mini-body">
             <div class="mini-title">{p.title}</div>
             <div class="muted small">{p.domain[lang]}</div>
@@ -62,7 +62,7 @@ const byGroup = groups
           {g.items.map((p) => (
             <article class="card detail" id={p.slug}>
               <div class="dtop">
-                <Tile mono={p.mono} hue={p.hue} size="lg" />
+                <Tile mono={p.mono} hue={p.hue} logo={p.logo} alt={`${p.title} logo`} size="lg" />
                 <div>
                   <h3>{p.title}</h3>
                   <div class="muted">{p.domain[lang]}</div>

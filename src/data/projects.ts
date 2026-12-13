@@ -14,6 +14,17 @@ export interface Project {
   mono: string;
   /** Plitka rangi (HSL hue, 0–360) */
   hue: number;
+  /** Haqiqiy logo (public/ ichida). Bo'lmasa harf-plitka chiqadi. */
+  logo?: {
+    /** Kvadrat belgi (kichik joylar uchun) */
+    icon: string;
+    /** Tungi rejim uchun belgi (shaffof fonli logolar uchun) */
+    iconDark?: string;
+    /** Keng plitka uchun to'liq logo (nomi bilan) */
+    wide?: string;
+    /** Plitka foni: 'light' — doim oq, 'theme' — sayt mavzusiga moslashadi */
+    bg: 'light' | 'theme';
+  };
   /** Qayerda / kim uchun qilingan */
   org?: L;
   domain: L; // short tag, e.g. "Speech AI"
@@ -35,6 +46,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'suhbatscore',
+    logo: { icon: '/logos/suhbatscore-light.png', iconDark: '/logos/suhbatscore-dark.png', bg: 'theme' },
     title: 'SuhbatScore.uz',
     year: '2025 –',
     featured: true,
@@ -291,6 +303,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'obi-ai',
+    logo: { icon: '/logos/obiai-icon.webp', wide: '/logos/obiai-wordmark.webp', bg: 'light' },
     title: 'Obi-AI: Smart Irrigation',
     year: '2025',
     status: 'paused',

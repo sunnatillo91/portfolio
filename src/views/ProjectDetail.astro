@@ -12,7 +12,7 @@ const t = useT(lang);
     <a class="mono back" href={localize('/projects', lang)}>← {t('project.back')}</a>
     <header>
       <div class="eyebrow">{p.domain[lang]} · {p.year}</div>
-      <div class="titlerow"><Tile mono={p.mono} hue={p.hue} size="lg" /><h1>{p.title}</h1></div>
+      <div class="titlerow"><Tile mono={p.mono} hue={p.hue} logo={p.logo} alt={`${p.title} logo`} size="lg" /><h1>{p.title}</h1></div>
       <p class="lead muted">{p.tagline[lang]}</p>
       {p.links && p.links.length > 0 && (
         <div class="ctas">
