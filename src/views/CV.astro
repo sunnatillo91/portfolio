@@ -24,6 +24,7 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         <a href={SITE.github}>{host(SITE.github)}</a>
         {SITE.linkedin && <a href={SITE.linkedin}>{host(SITE.linkedin)}</a>}
+        {SITE.telegram && <a href={SITE.telegram}>{host(SITE.telegram)}</a>}
       </div>
     </header>
 
