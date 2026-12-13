@@ -1,8 +1,8 @@
 import type { L } from '../i18n/ui';
 
 export const summary: L = {
-  en: 'AI/ML Engineer and founder with 4 years of experience building production machine learning systems on incomplete, noisy real-world data. I came to ML from heavy industry: a mining-engineering degree, the Muruntau open-pit gold mine and seven years in manufacturing quality control. I work across NLP and speech, LLM applications, tabular ML and computer vision, and I deploy what I build. Open to remote roles and relocation to Germany/EU.',
-  uz: "Real hayotdagi to'liq bo'lmagan, shovqinli ma'lumotlar ustida production ML tizimlar qurishda 4 yillik tajribaga ega AI/ML muhandis va asoschi. ML'ga og'ir sanoatdan kelganman: kon muhandisligi diplomi, Muruntov oltin koni va ishlab chiqarishda yetti yillik sifat nazorati. NLP va nutq, LLM ilovalari, jadvalli ML va kompyuter ko'rish bilan ishlayman va qurganimni o'zim ishga tushiraman. Masofaviy ish va Germaniya/YeIga ko'chishga ochiqman.",
+  en: 'AI/ML Engineer and founder with 4 years of experience building production machine learning systems on incomplete, noisy real-world data. I came to ML from heavy industry: a mining-engineering degree, the Muruntau open-pit gold mine and seven years in manufacturing quality control. I work across NLP and speech, LLM applications, tabular ML and computer vision, and I deploy what I build.',
+  uz: "Real hayotdagi to'liq bo'lmagan, shovqinli ma'lumotlar ustida production ML tizimlar qurishda 4 yillik tajribaga ega AI/ML muhandis va asoschi. ML'ga og'ir sanoatdan kelganman: kon muhandisligi diplomi, Muruntov oltin koni va ishlab chiqarishda yetti yillik sifat nazorati. NLP va nutq, LLM ilovalari, jadvalli ML va kompyuter ko'rish bilan ishlayman va qurganimni o'zim ishga tushiraman.",
 };
 
 export const homeMetrics: { value: string; label: L }[] = [
