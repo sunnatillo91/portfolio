@@ -1,0 +1,143 @@
+export const languages = { en: 'English', uz: "O'zbekcha" } as const;
+export type Lang = keyof typeof languages;
+export const defaultLang: Lang = 'en';
+
+export type L = { en: string; uz: string };
+
+export const ui = {
+  en: {
+    'nav.home': 'Home',
+    'nav.projects': 'Projects',
+    'nav.blog': 'Writing',
+    'nav.cv': 'CV',
+    'hero.role': 'AI/ML Engineer',
+    'hero.title': 'I build machine learning systems that run on messy, real-world data.',
+    'hero.lead':
+      'Speech analytics for code-switched Uzbek–Russian calls, dynamic pricing for 176,000+ apartments, computer vision for industrial safety. Founder of SuhbatScore.uz. Open to remote roles and relocation to Germany/EU.',
+    'hero.cta.projects': 'See projects',
+    'hero.cta.contact': 'Get in touch',
+    'home.metrics': 'In numbers',
+    'home.featured': 'Selected work',
+    'home.all': 'All projects',
+    'home.focus': 'What I work on',
+    'home.experience': 'Experience',
+    'home.writing': 'Latest writing',
+    'home.contact.title': "Let's talk",
+    'home.contact.text':
+      'Hiring for ML, speech or applied AI? Or want to talk about a product? Write to me. I usually reply within a day.',
+    'projects.title': 'Projects',
+    'projects.lead': 'Production systems, research and hackathon work, each with the problem, the approach and honest results.',
+    'project.problem': 'Problem',
+    'project.approach': 'Approach',
+    'project.results': 'Results',
+    'project.stack': 'Stack',
+    'project.role': 'Role',
+    'project.status': 'Status',
+    'project.links': 'Links',
+    'project.back': 'All projects',
+    'project.demo': 'Live demo',
+    'project.tryit': 'Try it',
+    'project.embedNote': 'If the demo is asleep, click the wake-up button. Free hosting pauses idle apps.',
+    'project.openNew': 'Open in a new tab',
+    'blog.title': 'Writing',
+    'blog.lead': 'Notes on ML engineering, speech AI and shipping products.',
+    'blog.empty': 'No posts yet.',
+    'blog.back': 'All posts',
+    'cv.title': 'Curriculum Vitae',
+    'cv.print': 'Save as PDF',
+    'cv.summary': 'Summary',
+    'cv.experience': 'Experience',
+    'cv.projects': 'Key projects',
+    'cv.awards': 'Awards & programs',
+    'cv.skills': 'Skills',
+    'cv.education': 'Education',
+    'cv.languages': 'Languages',
+    'footer.built': 'Static site built with Astro, served from Cloudflare.',
+    'theme.toggle': 'Toggle theme',
+    'status.production': 'In production',
+    'status.dev': 'In development',
+    'status.research': 'Research',
+    'status.paused': 'Paused',
+    'status.award': 'Award',
+    'status.prototype': 'Prototype',
+  },
+  uz: {
+    'nav.home': 'Bosh sahifa',
+    'nav.projects': 'Loyihalar',
+    'nav.blog': 'Maqolalar',
+    'nav.cv': 'CV',
+    'hero.role': 'AI/ML muhandis',
+    'hero.title': "Real hayotdagi chalkash ma'lumotlar ustida ishlaydigan ML tizimlar quraman.",
+    'hero.lead':
+      "Aralash o'zbek–rus tilidagi qo'ng'iroqlar uchun nutq tahlili, 176 000+ kvartira uchun dinamik narxlash, sanoat xavfsizligi uchun kompyuter ko'rish. SuhbatScore.uz asoschisi. Masofaviy ish va Germaniya/YeIga ko'chish takliflariga ochiqman.",
+    'hero.cta.projects': "Loyihalarni ko'rish",
+    'hero.cta.contact': "Bog'lanish",
+    'home.metrics': 'Raqamlarda',
+    'home.featured': 'Tanlangan ishlar',
+    'home.all': 'Barcha loyihalar',
+    'home.focus': "Nima bilan shug'ullanaman",
+    'home.experience': 'Tajriba',
+    'home.writing': "So'nggi maqolalar",
+    'home.contact.title': 'Gaplashamiz',
+    'home.contact.text':
+      "ML, nutq yoki amaliy AI bo'yicha mutaxassis kerakmi? Yoki mahsulot haqida gaplashmoqchimisiz? Yozing, odatda bir kun ichida javob beraman.",
+    'projects.title': 'Loyihalar',
+    'projects.lead': 'Production tizimlar, tadqiqot va hakaton ishlari: har birida muammo, yondashuv va halol natijalar.',
+    'project.problem': 'Muammo',
+    'project.approach': 'Yondashuv',
+    'project.results': 'Natijalar',
+    'project.stack': 'Texnologiyalar',
+    'project.role': 'Rolim',
+    'project.status': 'Holati',
+    'project.links': 'Havolalar',
+    'project.back': 'Barcha loyihalar',
+    'project.demo': 'Jonli demo',
+    'project.tryit': 'Sinab ko\'ring',
+    'project.embedNote': 'Demo uxlab qolgan bo\'lsa, uyg\'otish tugmasini bosing. Bepul hosting ishlatilmayotgan ilovalarni to\'xtatib qo\'yadi.',
+    'project.openNew': 'Yangi oynada ochish',
+    'blog.title': 'Maqolalar',
+    'blog.lead': "ML muhandisligi, nutq AI va mahsulot yaratish bo'yicha yozuvlar.",
+    'blog.empty': "Hozircha maqola yo'q.",
+    'blog.back': 'Barcha maqolalar',
+    'cv.title': "Rezyume (CV)",
+    'cv.print': 'PDF qilib saqlash',
+    'cv.summary': 'Qisqacha',
+    'cv.experience': 'Ish tajribasi',
+    'cv.projects': 'Asosiy loyihalar',
+    'cv.awards': "Yutuqlar va dasturlar",
+    'cv.skills': "Ko'nikmalar",
+    'cv.education': "Ta'lim",
+    'cv.languages': 'Tillar',
+    'footer.built': "Astro'da qurilgan statik sayt, Cloudflare orqali ishlaydi.",
+    'theme.toggle': "Mavzuni almashtirish",
+    'status.production': 'Productionda',
+    'status.dev': 'Ishlab chiqilmoqda',
+    'status.research': 'Tadqiqot',
+    'status.paused': "To'xtatilgan",
+    'status.award': 'Mukofot',
+    'status.prototype': 'Prototip',
+  },
+} as const;
+
+export type UIKey = keyof (typeof ui)['en'];
+
+export function useT(lang: Lang) {
+  return (key: UIKey) => ui[lang][key] ?? ui.en[key];
+}
+
+/** Build a localized path: ('/projects', 'uz') -> '/uz/projects' */
+export function localize(path: string, lang: Lang) {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (lang === defaultLang) return clean;
+  return clean === '/' ? `/${lang}/` : `/${lang}${clean}`;
+}
+
+/** Strip a locale prefix from a pathname: '/uz/projects' -> '/projects' */
+export function stripLang(pathname: string) {
+  const m = pathname.match(/^\/(uz)(\/|$)/);
+  if (!m) return pathname || '/';
+  const rest = pathname.slice(m[1].length + 1);
+  return rest.startsWith('/') ? rest : `/${rest}`;
+}
+
+export const pick = (v: L, lang: Lang) => v[lang];

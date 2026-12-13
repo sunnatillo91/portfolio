@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { formatDate, type Post } from '../lib/blog';
+import { localize, useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; post: Post }
+const { lang, post } = Astro.props;
+const t = useT(lang);
+const { Content } = await render(post);
+---
+<Base lang={lang} title={post.data.title} description={post.data.description} type="article">
+  <article class="container">
+    <a class="mono back" href={localize('/blog', lang)}>← {t('blog.back')}</a>
+    <header>
+      <div class="eyebrow">{formatDate(post.data.date, lang)}</div>
+      <h1>{post.data.title}</h1>
+      <p class="muted lead">{post.data.description}</p>
+      {post.data.tags.length > 0 && <div class="tags">{post.data.tags.map((tg) => <span class="tag">#{tg}</span>)}</div>}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  article { padding-top: 48px; padding-bottom: 40px; }
+  .back { text-decoration: none; color: var(--ink-3); }
+  header { margin: 28px 0 24px; max-width: 760px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .lead { font-size: 1.12rem; }
+</style>

@@ -1,0 +1,42 @@
+---
+import type { Project } from '../data/projects';
+import { localize, useT, type Lang } from '../i18n/ui';
+interface Props { project: Project; lang: Lang }
+const { project: p, lang } = Astro.props;
+const t = useT(lang);
+const m = p.metrics?.[0];
+---
+<a class="card pcard" href={localize(`/projects/${p.slug}`, lang)}>
+  <div class="top">
+    <span class="left">
+      <span class="status" data-s={p.status}>{t(`status.${p.status}` as any)}</span>
+      {p.demo && <span class="live mono">▶ {t('project.demo')}</span>}
+    </span>
+    <span class="mono faint">{p.year}</span>
+  </div>
+  <h3>{p.title}</h3>
+  <p class="muted">{p.tagline[lang]}</p>
+  <div class="bottom">
+    {m && (
+      <div class="metric"><span class="v">{m.value}</span><span class="mono faint">{m.label[lang]}</span></div>
+    )}
+    <span class="mono domain">{p.domain[lang]}</span>
+  </div>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+<style>
+  .pcard { position: relative; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+  .pcard:hover { border-color: var(--ink-3); transform: translateY(-2px); color: var(--ink); }
+  .top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .live { font-size: 0.7rem; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+  h3 { margin: 0 0 4px; font-size: 1.3rem; }
+  p { font-size: 0.97rem; margin-bottom: 14px; }
+  .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 12px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .metric { display: flex; flex-direction: column; }
+  .v { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: var(--accent-ink); line-height: 1; margin-bottom: 4px; }
+  .domain { color: var(--ink-3); text-align: right; font-size: 0.72rem; }
+  .arrow { position: absolute; top: 20px; right: 22px; opacity: 0; transition: opacity .15s, transform .15s; color: var(--accent); }
+  .pcard:hover .arrow { opacity: 1; transform: translateX(3px); }
+  .pcard:hover .top .mono { opacity: 0; }
+</style>

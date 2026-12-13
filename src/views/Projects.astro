@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} title={t('projects.title')} description={t('projects.lead')}>
+  <section class="head">
+    <div class="container">
+      <div class="eyebrow">{projects.length} · {t('nav.projects')}</div>
+      <h1>{t('projects.title')}</h1>
+      <p class="muted lead">{t('projects.lead')}</p>
+    </div>
+  </section>
+  <section class="list">
+    <div class="container grid-2">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+  </section>
+</Base>
+<style>
+  .head { padding: 72px 0 8px; }
+  .lead { font-size: 1.1rem; max-width: 60ch; }
+  .list { padding-top: 24px; }
+</style>

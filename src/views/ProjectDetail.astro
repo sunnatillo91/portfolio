@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Project } from '../data/projects';
+import { localize, useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} title={p.title} description={p.tagline[lang]} type="article">
+  <article class="container">
+    <a class="mono back" href={localize('/projects', lang)}>← {t('project.back')}</a>
+    <header>
+      <div class="eyebrow">{p.domain[lang]} · {p.year}</div>
+      <h1>{p.title}</h1>
+      <p class="lead muted">{p.tagline[lang]}</p>
+      {p.links && p.links.length > 0 && (
+        <div class="ctas">
+          {p.links.map((l, i) => (
+            <a class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} href={l.href} target="_blank" rel="noopener">
+              {l.href === p.demo ? `▶ ${t('project.demo')}` : l.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {p.metrics && (
+      <div class="metrics">
+        {p.metrics.map((m) => (
+          <div><div class="v">{m.value}</div><div class="mono faint">{m.label[lang]}</div></div>
+        ))}
+      </div>
+    )}
+
+    {p.embed && (
+      <section class="demo" aria-label={t('project.demo')}>
+        <div class="demo-head">
+          <h2>{t('project.tryit')}</h2>
+          <a class="mono" href={p.demo} target="_blank" rel="noopener">{t('project.openNew')} ↗</a>
+        </div>
+        <div class="frame">
+          <iframe src={p.embed} title={`${p.title} — ${t('project.demo')}`} loading="lazy" allow="camera; clipboard-write" ></iframe>
+        </div>
+        <p class="mono faint note">{t('project.embedNote')}</p>
+      </section>
+    )}
+
+    <div class="layout">
+      <div class="prose">
+        <h2>{t('project.problem')}</h2>
+        <p>{p.problem[lang]}</p>
+        <h2>{t('project.approach')}</h2>
+        <ul>{p.approach.map((a) => <li>{a[lang]}</li>)}</ul>
+        <h2>{t('project.results')}</h2>
+        <ul>{p.results.map((r) => <li>{r[lang]}</li>)}</ul>
+      </div>
+      <aside class="card meta">
+        <dl>
+          <dt class="mono faint">{t('project.role')}</dt>
+          <dd>{p.role[lang]}</dd>
+          <dt class="mono faint">{t('project.status')}</dt>
+          <dd><span class="status" data-s={p.status}>{t(`status.${p.status}` as any)}</span></dd>
+          <dt class="mono faint">{t('project.stack')}</dt>
+          <dd class="tags">{p.stack.map((s) => <span class="tag">{s}</span>)}</dd>
+          {p.links && p.links.length > 0 && (
+            <>
+              <dt class="mono faint">{t('project.links')}</dt>
+              <dd class="links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}</dd>
+            </>
+          )}
+        </dl>
+      </aside>
+    </div>
+  </article>
+</Base>
+<style>
+  article { padding-top: 48px; padding-bottom: 40px; }
+  .back { text-decoration: none; color: var(--ink-3); }
+  header { margin: 28px 0 30px; }
+  h1 { max-width: 20ch; }
+  .lead { font-size: 1.15rem; max-width: 62ch; }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .demo { padding: 26px 0 8px; }
+  .demo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg-elev); }
+  .frame iframe { display: block; width: 100%; height: 760px; border: 0; }
+  .note { margin-top: 10px; }
+  @media (max-width: 640px) { .frame iframe { height: 620px; } }
+  .metrics { display: flex; gap: 44px; flex-wrap: wrap; padding: 22px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .v { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: var(--accent-ink); line-height: 1.1; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .meta { position: sticky; top: 88px; margin-top: 36px; }
+  dl { margin: 0; }
+  dt { margin-top: 14px; margin-bottom: 4px; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.08em; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 0; font-size: 0.95rem; }
+  .links { display: flex; flex-direction: column; gap: 4px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 0; }
+    .meta { position: static; order: -1; margin-top: 10px; }
+  }
+</style>

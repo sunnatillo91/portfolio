@@ -1,0 +1,33 @@
+---
+import { SITE } from '../site.config';
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const links = [
+  { label: 'Email', href: `mailto:${SITE.email}` },
+  { label: 'GitHub', href: SITE.github },
+  { label: 'LinkedIn', href: SITE.linkedin },
+  { label: 'Telegram', href: SITE.telegram },
+  { label: 'Hugging Face', href: SITE.huggingface },
+].filter((l) => l.href);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container row">
+    <div>
+      <div class="mono">© {year} {SITE.name}</div>
+      <div class="mono faint">{t('footer.built')}</div>
+    </div>
+    <ul>
+      {links.map((l) => <li><a href={l.href} rel="me noopener" target={l.href.startsWith('http') ? '_blank' : undefined}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; margin-top: 40px; }
+  .row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  ul { list-style: none; display: flex; gap: 18px; padding: 0; margin: 0; flex-wrap: wrap; }
+  a { font-size: 0.92rem; color: var(--ink-2); text-decoration: none; }
+  a:hover { color: var(--accent-ink); }
+</style>

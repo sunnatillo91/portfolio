@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../site.config';
+import { projects } from '../data/projects';
+import { homeMetrics, focus, experience } from '../data/profile';
+import { getPosts, formatDate } from '../lib/blog';
+import { localize, useT, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const featured = projects.filter((p) => p.featured);
+const posts = (await getPosts(lang)).slice(0, 3);
+---
+<Base lang={lang} description={t('hero.lead')}>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">{t('hero.role')} · {SITE.location[lang]}</div>
+      <h1>{t('hero.title')}</h1>
+      <p class="lead muted">{t('hero.lead')}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={localize('/projects', lang)}>{t('hero.cta.projects')} →</a>
+        <a class="btn btn-ghost" href="#contact">{t('hero.cta.contact')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics-wrap" aria-label={t('home.metrics')}>
+    <div class="container grid-4 metrics">
+      {homeMetrics.map((m) => (
+        <div class="metric">
+          <div class="v">{m.value}</div>
+          <div class="l mono">{m.label[lang]}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>{t('home.featured')}</h2>
+        <a class="mono" href={localize('/projects', lang)}>{t('home.all')} →</a>
+      </div>
+      <div class="grid-2">
+        {featured.map((p) => <ProjectCard project={p} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head"><h2>{t('home.focus')}</h2></div>
+      <div class="grid-4 focus">
+        {focus.map((f, i) => (
+          <div class="focus-item">
+            <div class="mono faint">0{i + 1}</div>
+            <h3>{f.title[lang]}</h3>
+            <p class="muted">{f.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>{t('home.experience')}</h2>
+        <a class="mono" href={localize('/cv', lang)}>{t('nav.cv')} →</a>
+      </div>
+      <ol class="timeline">
+        {experience.map((j) => (
+          <li>
+            <div class="mono faint period">{j.period}</div>
+            <div>
+              <div class="role"><strong>{j.role[lang]}</strong> · {j.orgUrl ? <a href={j.orgUrl} target="_blank" rel="noopener">{j.org}</a> : j.org}</div>
+              {j.points[0] && <p class="muted">{j.points[0][lang]}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>{t('home.writing')}</h2>
+          <a class="mono" href={localize('/blog', lang)}>{t('nav.blog')} →</a>
+        </div>
+        <ul class="posts">
+          {posts.map((p) => (
+            <li>
+              <a href={localize(`/blog/${p.slug}`, lang)}>
+                <span class="mono faint">{formatDate(p.data.date, lang)}</span>
+                <span class="pt">{p.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section id="contact">
+    <div class="container">
+      <div class="card contact">
+        <div>
+          <h2>{t('home.contact.title')}</h2>
+          <p class="muted">{t('home.contact.text')}</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <div class="socials mono">
+            <a href={SITE.github} target="_blank" rel="me noopener">GitHub</a>
+            {SITE.linkedin && <a href={SITE.linkedin} target="_blank" rel="me noopener">LinkedIn</a>}
+            {SITE.telegram && <a href={SITE.telegram} target="_blank" rel="me noopener">Telegram</a>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 88px 0 40px; }
+  .hero h1 { max-width: 16ch; }
+  .lead { font-size: 1.15rem; max-width: 62ch; margin-top: 18px; }
+  .ctas { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .metrics-wrap { padding: 20px 0 8px; }
+  .metrics { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 22px 24px; }
+  .metric .v { font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .metric .l { color: var(--ink-2); margin-top: 8px; max-width: 22ch; }
+  .focus-item { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .focus-item h3 { margin-top: 8px; }
+  .focus-item p { font-size: 0.95rem; }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { display: grid; grid-template-columns: 140px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .timeline p { margin: 4px 0 0; font-size: 0.95rem; }
+  .period { padding-top: 3px; }
+  .posts { list-style: none; padding: 0; margin: 0; }
+  .posts a { display: grid; grid-template-columns: 140px 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .pt { font-weight: 600; }
+  .contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; padding: 36px; }
+  .contact-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .socials { display: flex; gap: 16px; }
+  @media (max-width: 640px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); padding: 18px 24px; gap: 22px 16px; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding-top: 56px; }
+    .timeline li, .posts a { grid-template-columns: 1fr; gap: 2px; }
+    .contact { grid-template-columns: 1fr; padding: 24px; }
+    .contact .btn { font-size: 0.85rem; word-break: break-all; }
+  }
+</style>
