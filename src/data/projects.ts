@@ -143,7 +143,7 @@ export const projects: Project[] = [
       { value: '100+', label: { en: 'developers', uz: 'quruvchi' } },
     ],
     stack: ['Python', 'scikit-learn', 'XGBoost', 'LightGBM', 'FastAPI', 'PostgreSQL'],
-    links: [{ label: 'b2b.uysot.uz', href: 'https://b2b.uysot.uz' }],
+    links: [{ label: 'uysotcrm.uz', href: 'https://uysotcrm.uz/' }],
   },
   {
     slug: 'beltguard',
