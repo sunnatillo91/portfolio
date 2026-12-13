@@ -40,7 +40,7 @@ npm run preview    # build qilingan saytni ko'rish
 4. Sozlamalar:
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
-   - Environment variable: `SITE_URL` = Cloudflare bergan manzil (masalan `https://sunnatillo.<sizning-subdomen>.workers.dev`)
+   - Environment variable: `SITE_URL` = Cloudflare bergan manzil (hozirgi: `https://sunnatillo.sunnatillo19912006.workers.dev`)
 5. **Deploy** tugmasini bosing. 1–2 daqiqada sayt ishlaydi.
 
 Shundan keyin `main` branch'ga har bir `git push` saytni avtomatik yangilaydi. GitHub Actions yozish shart emas.

@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Saytning to'liq manzili. Keyin o'z domeningizga o'tsangiz, faqat shu qatorni
 // (yoki Cloudflare'dagi SITE_URL o'zgaruvchisini) yangilaysiz.
-const SITE_URL = process.env.SITE_URL ?? 'https://sunnatillo.workers.dev';
+const SITE_URL = process.env.SITE_URL ?? 'https://sunnatillo.sunnatillo19912006.workers.dev';
 
 export default defineConfig({
   site: SITE_URL,
