@@ -1,6 +1,7 @@
 import type { L } from '../i18n/ui';
 
 export type Status = 'production' | 'dev' | 'research' | 'paused' | 'award' | 'prototype';
+export type Group = 'founded' | 'work' | 'research' | 'archive';
 
 export interface Project {
   slug: string;
@@ -8,6 +9,13 @@ export interface Project {
   year: string;
   featured?: boolean;
   status: Status;
+  group: Group;
+  /** Plitkadagi qisqa belgi (logo o'rnida), 1–3 harf */
+  mono: string;
+  /** Plitka rangi (HSL hue, 0–360) */
+  hue: number;
+  /** Qayerda / kim uchun qilingan */
+  org?: L;
   domain: L; // short tag, e.g. "Speech AI"
   tagline: L;
   role: L;
@@ -31,6 +39,10 @@ export const projects: Project[] = [
     year: '2025 –',
     featured: true,
     status: 'production',
+    group: 'founded',
+    mono: 'SS',
+    hue: 18,
+    org: { en: 'Own company', uz: "O'z kompaniyam" },
     domain: { en: 'Speech AI · SaaS', uz: 'Nutq AI · SaaS' },
     tagline: {
       en: 'AI sales-call analytics that scores every call, including the Uzbek–Russian code-switched ones global tools cannot handle.',
@@ -78,6 +90,10 @@ export const projects: Project[] = [
     year: '2025',
     featured: true,
     status: 'production',
+    group: 'work',
+    mono: 'DP',
+    hue: 210,
+    org: { en: 'Uysot B2B', uz: 'Uysot B2B' },
     domain: { en: 'Tabular ML · PropTech', uz: 'Jadvalli ML · PropTech' },
     tagline: {
       en: 'Production pricing model for 176,000+ new-build apartments from 100+ construction companies.',
@@ -123,6 +139,10 @@ export const projects: Project[] = [
     year: '2026',
     featured: true,
     status: 'award',
+    group: 'research',
+    mono: 'BG',
+    hue: 28,
+    org: { en: 'National AI Hackathon, Navoi', uz: 'Milliy AI hakatoni, Navoiy' },
     domain: { en: 'Computer vision · Industry', uz: "Kompyuter ko'rish · Sanoat" },
     tagline: {
       en: 'Conveyor-belt damage detection with one camera and instance segmentation. 1st place, National AI Hackathon.',
@@ -167,6 +187,10 @@ export const projects: Project[] = [
     year: '2026',
     featured: true,
     status: 'research',
+    group: 'research',
+    mono: 'MI',
+    hue: 235,
+    org: { en: 'Independent study', uz: 'Mustaqil tadqiqot' },
     domain: { en: 'Statistics · Population health', uz: "Statistika · Aholi salomatligi" },
     tagline: {
       en: 'Independent study on NHANES: how imputation choices bias regression estimates when whole blocks of data are missing.',
@@ -215,6 +239,10 @@ export const projects: Project[] = [
     title: 'Whisper Fine-tuning for Uzbek',
     year: '2022 – 2025',
     status: 'production',
+    group: 'work',
+    mono: 'Wh',
+    hue: 160,
+    org: { en: 'Softex IT', uz: 'Softex IT' },
     domain: { en: 'Speech recognition', uz: 'Nutqni tanish' },
     tagline: {
       en: 'Fine-tuned OpenAI Whisper for Uzbek speech-to-text in local voice applications.',
@@ -238,6 +266,10 @@ export const projects: Project[] = [
     title: 'Room-Boundary Detection in Floor Plans',
     year: '2024',
     status: 'prototype',
+    group: 'archive',
+    mono: 'FP',
+    hue: 270,
+    org: { en: 'Softex IT', uz: 'Softex IT' },
     domain: { en: 'Computer vision', uz: "Kompyuter ko'rish" },
     tagline: {
       en: 'YOLOv5m fine-tuned on ~42,000 annotated floor plans, with a visual error-analysis tool.',
@@ -262,6 +294,10 @@ export const projects: Project[] = [
     title: 'Obi-AI: Smart Irrigation',
     year: '2025',
     status: 'paused',
+    group: 'archive',
+    mono: 'Obi',
+    hue: 140,
+    org: { en: 'Own startup', uz: "O'z startapim" },
     domain: { en: 'Time series · AgriTech', uz: "Vaqt qatorlari · AgriTech" },
     tagline: {
       en: 'XGBoost on 10 years of weather data plus live soil sensors, targeting 30–35% water savings. Top 10, AI500.',
@@ -282,5 +318,28 @@ export const projects: Project[] = [
     stack: ['Python', 'XGBoost', 'IoT sensors'],
     demo: 'https://obiai-web.onrender.com/',
     links: [{ label: 'Live demo (Render)', href: 'https://obiai-web.onrender.com/' }],
+  },
+];
+
+export const groups: { id: Group; title: L; note: L }[] = [
+  {
+    id: 'founded',
+    title: { en: 'Founded', uz: 'Asos solganlarim' },
+    note: { en: 'Products I started and run myself.', uz: "O'zim boshlagan va yuritayotgan mahsulotlar." },
+  },
+  {
+    id: 'work',
+    title: { en: 'Built at work', uz: 'Ish joyida qurganlarim' },
+    note: { en: 'Production systems I designed and shipped for employers.', uz: "Ish beruvchilar uchun loyihalab, ishga tushirgan production tizimlarim." },
+  },
+  {
+    id: 'research',
+    title: { en: 'Research & competitions', uz: 'Tadqiqot va musobaqalar' },
+    note: { en: 'Independent studies and hackathon work.', uz: 'Mustaqil tadqiqotlar va hakaton ishlari.' },
+  },
+  {
+    id: 'archive',
+    title: { en: 'Archive', uz: 'Arxiv' },
+    note: { en: 'Paused on purpose, with the reason stated.', uz: "Sababi ko'rsatilgan holda ataylab to'xtatilganlar." },
   },
 ];

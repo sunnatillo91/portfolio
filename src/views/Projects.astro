@@ -1,28 +1,172 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data/projects';
-import { useT, type Lang } from '../i18n/ui';
+import Tile from '../components/Tile.astro';
+import { SITE } from '../site.config';
+import { projects, groups } from '../data/projects';
+import { localize, useT, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const stats = [
+  { v: String(projects.length), l: t('projects.stat.total') },
+  { v: String(projects.filter((p) => p.role.en.startsWith('Founder')).length), l: t('projects.stat.founded') },
+  { v: String(projects.filter((p) => p.links?.length).length), l: t('projects.stat.live') },
+  { v: '2022', l: t('projects.stat.since') },
+];
+const byGroup = groups
+  .map((g) => ({ ...g, items: projects.filter((p) => p.group === g.id) }))
+  .filter((g) => g.items.length);
 ---
 <Base lang={lang} title={t('projects.title')} description={t('projects.lead')}>
   <section class="head">
     <div class="container">
-      <div class="eyebrow">{projects.length} · {t('nav.projects')}</div>
+      <div class="eyebrow">{SITE.shortName} · {t('nav.projects')}</div>
       <h1>{t('projects.title')}</h1>
       <p class="muted lead">{t('projects.lead')}</p>
+      <dl class="stats">
+        {stats.map((s) => <div><dt class="mono">{s.l}</dt><dd>{s.v}</dd></div>)}
+      </dl>
     </div>
   </section>
-  <section class="list">
-    <div class="container grid-2">
-      {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+
+  <!-- Qisqacha: plitkalar -->
+  <section class="overview" aria-label={t('projects.overview')}>
+    <div class="container grid">
+      {projects.map((p) => (
+        <a class="card mini" href={`#${p.slug}`}>
+          <Tile mono={p.mono} hue={p.hue} />
+          <div class="mini-body">
+            <div class="mini-title">{p.title}</div>
+            <div class="muted small">{p.domain[lang]}</div>
+            <div class="pills">
+              <span class="pill" data-s={p.status}>{t(`status.${p.status}` as any)}</span>
+              <span class="mono faint">{p.year}</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Guruhlar bo'yicha batafsil -->
+  {byGroup.map((g) => (
+    <section class="group" id={`g-${g.id}`}>
+      <div class="container">
+        <div class="ghead">
+          <h2>{g.title[lang]} <span class="count mono">{g.items.length}</span></h2>
+          <p class="muted">{g.note[lang]}</p>
+        </div>
+        <div class="stack">
+          {g.items.map((p) => (
+            <article class="card detail" id={p.slug}>
+              <div class="dtop">
+                <Tile mono={p.mono} hue={p.hue} size="lg" />
+                <div>
+                  <h3>{p.title}</h3>
+                  <div class="muted">{p.domain[lang]}</div>
+                </div>
+              </div>
+              <p class="tagline">{p.tagline[lang]}</p>
+              <div class="chips">
+                {p.links?.map((l) => (
+                  <a class="chip" href={l.href} target="_blank" rel="noopener">
+                    {l.href === p.demo ? `▶ ${t('project.demo')}` : host(l.href)} ↗
+                  </a>
+                ))}
+                <a class="chip chip-strong" href={localize(`/projects/${p.slug}`, lang)}>{t('project.details')} →</a>
+              </div>
+              <dl class="facts">
+                <div><dt class="mono">{t('project.status')}</dt><dd><span class="pill" data-s={p.status}>{t(`status.${p.status}` as any)}</span></dd></div>
+                <div><dt class="mono">{t('project.year')}</dt><dd class="mono">{p.year}</dd></div>
+                <div><dt class="mono">{t('project.role')}</dt><dd>{p.role[lang]}</dd></div>
+                {p.org && <div><dt class="mono">{t('project.where')}</dt><dd>{p.org[lang]}</dd></div>}
+                {p.metrics?.[0] && (
+                  <div><dt class="mono">{t('project.keyResult')}</dt><dd><strong class="kv">{p.metrics[0].value}</strong> <span class="muted">{p.metrics[0].label[lang]}</span></dd></div>
+                )}
+                <div><dt class="mono">{t('project.stack')}</dt><dd class="tags">{p.stack.map((s) => <span class="tag">{s}</span>)}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="next">
+    <div class="container">
+      <div class="eyebrow">{t('next.title')}</div>
+      <div class="next-grid">
+        <a class="card nlink" href={localize('/cv', lang)}><strong>{t('nav.cv')}</strong><span class="muted">{t('next.cv')}</span><span class="arr">→</span></a>
+        <a class="card nlink" href={localize('/blog', lang)}><strong>{t('nav.blog')}</strong><span class="muted">{t('next.blog')}</span><span class="arr">→</span></a>
+        <a class="card nlink" href={localize('/#contact', lang)}><strong>{t('hero.cta.contact')}</strong><span class="muted">{t('next.contact')}</span><span class="arr">→</span></a>
+      </div>
     </div>
   </section>
 </Base>
+
 <style>
   .head { padding: 72px 0 8px; }
   .lead { font-size: 1.1rem; max-width: 60ch; }
-  .list { padding-top: 24px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 34px 0 0; padding: 20px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .stats dt { color: var(--ink-2); font-size: 0.75rem; }
+  .stats dd { margin: 6px 0 0; font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; line-height: 1; }
+
+  .overview { padding-top: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .mini { min-width: 0; padding: 12px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 12px; transition: transform .15s, border-color .15s; }
+  .mini:hover { transform: translateY(-2px); border-color: var(--ink-3); color: var(--ink); }
+  .mini-body { padding: 0 6px 6px; }
+  .mini-title { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+  .small { font-size: 0.88rem; }
+  .pills { display: flex; align-items: center; gap: 6px 8px; margin-top: 10px; flex-wrap: wrap; }
+
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); }
+  .pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; }
+  .pill[data-s='production'] { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); border-color: transparent; }
+  .pill[data-s='award'] { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+  .pill[data-s='research'] { color: #4b5bd6; background: color-mix(in srgb, #5b6cff 12%, transparent); border-color: transparent; }
+  :global([data-theme='dark']) .pill[data-s='research'] { color: #9aa6ff; }
+
+  .group { padding: 48px 0 8px; }
+  .ghead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 18px; }
+  .ghead h2 { margin: 0; }
+  .ghead p { margin: 0; max-width: 46ch; font-size: 0.95rem; }
+  .count { font-size: 0.8rem; color: var(--ink-3); vertical-align: super; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .detail { padding: 26px; scroll-margin-top: 84px; }
+  .dtop { display: flex; gap: 20px; align-items: center; }
+  .dtop h3 { font-size: 1.6rem; margin: 0 0 4px; }
+  .tagline { margin: 18px 0 14px; max-width: 70ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip { font-family: var(--font-mono); font-size: 0.78rem; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; color: var(--ink); }
+  .chip:hover { border-color: var(--ink-3); }
+  .chip-strong { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip-strong:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .facts { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px; }
+  .facts > div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; }
+  .facts > div:first-child { border-top: 0; }
+  .facts dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); }
+  .facts dd { margin: 0; font-size: 0.95rem; }
+  .kv { font-family: var(--font-display); color: var(--accent-ink); font-size: 1.1rem; }
+
+  .next { padding-top: 56px; }
+  .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .nlink { position: relative; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); }
+  .nlink:hover { border-color: var(--ink-3); color: var(--ink); }
+  .nlink .muted { font-size: 0.9rem; padding-right: 20px; }
+  .arr { position: absolute; right: 18px; top: 20px; color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mini { padding: 8px; gap: 8px; }
+    .mini :global(.tile.sm) { font-size: 1.5rem; aspect-ratio: 16 / 9; }
+    .mini-title { font-size: 0.98rem; }
+    .small { font-size: 0.78rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .next-grid { grid-template-columns: 1fr; }
+    .facts > div { grid-template-columns: 1fr; gap: 4px; }
+    .detail { padding: 18px; }
+  }
 </style>

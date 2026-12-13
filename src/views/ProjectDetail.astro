@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import type { Project } from '../data/projects';
+import Tile from '../components/Tile.astro';
 import { localize, useT, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; project: Project }
 const { lang, project: p } = Astro.props;
@@ -11,7 +12,7 @@ const t = useT(lang);
     <a class="mono back" href={localize('/projects', lang)}>← {t('project.back')}</a>
     <header>
       <div class="eyebrow">{p.domain[lang]} · {p.year}</div>
-      <h1>{p.title}</h1>
+      <div class="titlerow"><Tile mono={p.mono} hue={p.hue} size="lg" /><h1>{p.title}</h1></div>
       <p class="lead muted">{p.tagline[lang]}</p>
       {p.links && p.links.length > 0 && (
         <div class="ctas">
@@ -77,7 +78,8 @@ const t = useT(lang);
   article { padding-top: 48px; padding-bottom: 40px; }
   .back { text-decoration: none; color: var(--ink-3); }
   header { margin: 28px 0 30px; }
-  h1 { max-width: 20ch; }
+  h1 { max-width: 20ch; margin: 0; }
+  .titlerow { display: flex; gap: 20px; align-items: center; margin-bottom: 18px; }
   .lead { font-size: 1.15rem; max-width: 62ch; }
   .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
   .demo { padding: 26px 0 8px; }
