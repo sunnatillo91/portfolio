@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { certificates } from '../data/certificates';
+import { useT, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const img = (slug: string, sm = false) => `/certificates/${slug}-${lang}${sm ? '-sm' : ''}.webp`;
+---
+<Base lang={lang} title={t('certs.title')} description={t('certs.lead')}>
+  <section class="head">
+    <div class="container">
+      <div class="eyebrow">{certificates.length} · {t('nav.certs')}</div>
+      <h1>{t('certs.title')}</h1>
+      <p class="muted lead">{t('certs.lead')}</p>
+    </div>
+  </section>
+  <section>
+    <div class="container grid">
+      {certificates.map((c) => (
+        <article class="card cert">
+          <button class="shot" type="button" data-full={img(c.slug)} data-alt={c.title[lang]} aria-label={`${t('certs.open')}: ${c.title[lang]}`}>
+            <img src={img(c.slug, true)} srcset={`${img(c.slug, true)} 800w, ${img(c.slug)} 1800w`} sizes="(max-width: 760px) 100vw, 540px" alt={`${c.issuer} — ${c.title[lang]}`} loading="lazy" decoding="async" width="800" height="565" />
+            <span class="zoom mono">⤢ {t('certs.open')}</span>
+          </button>
+          <div class="body">
+            <div class="mono faint">{c.issuer} · {c.kind[lang]}</div>
+            <h2>{c.title[lang]}</h2>
+            <div class="meta">
+              <span class="mono">{c.date[lang]}</span>
+              <span class="mono faint">{t('certs.id')}: {c.id}</span>
+            </div>
+            {c.verify && <a class="btn btn-ghost small" href={c.verify} target="_blank" rel="noopener">✓ {t('certs.verify')} ↗</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <dialog id="viewer" aria-label={t('certs.open')}>
+    <button class="close" type="button" aria-label={t('certs.close')}>✕</button>
+    <img alt="" />
+  </dialog>
+</Base>
+
+<script>
+  const dlg = document.getElementById('viewer') as HTMLDialogElement | null;
+  const im = dlg?.querySelector('img');
+  document.querySelectorAll<HTMLButtonElement>('.shot').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!dlg || !im) return window.open(b.dataset.full, '_blank');
+      im.src = b.dataset.full || '';
+      im.alt = b.dataset.alt || '';
+      dlg.showModal();
+    }),
+  );
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).closest('.close')) dlg.close(); });
+</script>
+
+<style>
+  .head { padding: 72px 0 0; }
+  .lead { font-size: 1.1rem; max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cert { padding: 12px; display: flex; flex-direction: column; }
+  .shot { position: relative; display: block; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .shot img { display: block; width: 100%; height: auto; transition: transform .25s ease; }
+  .shot:hover img { transform: scale(1.02); }
+  .zoom { position: absolute; right: 10px; bottom: 10px; font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; background: rgb(22 24 29 / .78); color: #fff; opacity: 0; transition: opacity .15s; }
+  .shot:hover .zoom, .shot:focus-visible .zoom { opacity: 1; }
+  .body { padding: 16px 8px 6px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .body h2 { font-size: 1.3rem; margin: 2px 0 4px; }
+  .meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; margin-bottom: 10px; }
+  .small { align-self: flex-start; padding: 7px 14px; font-size: 0.85rem; margin-top: auto; }
+  dialog { border: 0; padding: 0; background: transparent; max-width: min(1400px, 94vw); }
+  dialog::backdrop { background: rgb(0 0 0 / .8); }
+  dialog img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: contain; border-radius: 8px; background: #fff; }
+  .close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .65); color: #fff; font-size: 1rem; cursor: pointer; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .zoom { opacity: 1; } }
+</style>

@@ -11,6 +11,7 @@ const other: Lang = lang === 'en' ? 'uz' : 'en';
 const nav = [
   { href: '/projects', label: t('nav.projects') },
   { href: '/blog', label: t('nav.blog') },
+  { href: '/certificates', label: t('nav.certs') },
   { href: '/cv', label: t('nav.cv') },
 ];
 const isActive = (href: string) => base === href || base.startsWith(href + '/');
@@ -76,9 +77,15 @@ const isActive = (href: string) => base === href || base.startsWith(href + '/');
   :global([data-theme='dark']) .sun { display: block; }
   :global([data-theme='dark']) .moon { display: none; }
   .sun { display: none; }
-  @media (max-width: 640px) {
-    .bar { gap: 10px; }
-    .name { display: none; }
-    .link { padding: 6px 8px; font-size: 0.9rem; }
+  @media (max-width: 760px) {
+    /* Telefonda menyu ikkinchi qatorga tushadi va kerak bo'lsa yon tomonga suriladi */
+    .bar { flex-wrap: wrap; height: auto; gap: 0 10px; padding-top: 10px; }
+    .tools { margin-left: auto; }
+    nav {
+      order: 3; width: calc(100% + 48px); margin: 8px -24px 0; padding: 0 24px 8px;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    .link { flex: none; padding: 6px 12px; font-size: 0.9rem; }
   }
 </style>
