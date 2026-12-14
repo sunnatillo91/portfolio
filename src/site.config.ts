@@ -9,6 +9,6 @@ export const SITE = {
   github: 'https://github.com/sunnatillo91',
   linkedin: 'https://www.linkedin.com/in/sunnatillo-xayrullayev/',
   telegram: '', // masalan: 'https://t.me/your-handle'
-  huggingface: '', // masalan: 'https://huggingface.co/your-handle'
+  huggingface: 'https://huggingface.co/Sunnatilloh',
   location: { en: 'Navoi, Uzbekistan', uz: "Navoiy, O'zbekiston" },
 };

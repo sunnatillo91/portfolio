@@ -25,6 +25,7 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
         <a href={SITE.github}>{host(SITE.github)}</a>
         {SITE.linkedin && <a href={SITE.linkedin}>{host(SITE.linkedin)}</a>}
         {SITE.telegram && <a href={SITE.telegram}>{host(SITE.telegram)}</a>}
+        {SITE.huggingface && <a href={SITE.huggingface}>{host(SITE.huggingface)}</a>}
       </div>
     </header>
 
