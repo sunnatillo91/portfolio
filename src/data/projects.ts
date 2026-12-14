@@ -175,11 +175,16 @@ export const projects: Project[] = [
         uz: "Shikast o'lchamini lenta enini masshtab sifatida olib, segmentatsiya niqobidan millimetrlarda hisobladim.",
       },
       {
+        en: 'Each defect is tracked across frames with ByteTrack and logged once, with size and severity, to a CSV journal; a Streamlit dashboard shows it live, covered by unit and end-to-end tests.',
+        uz: "Har bir nuqson ByteTrack bilan kadrlar bo'ylab kuzatiladi va o'lchami hamda xavflilik darajasi bilan CSV jurnalga bir marta yoziladi; Streamlit dashboard uni jonli ko'rsatadi, unit va e2e testlar bilan qoplangan.",
+      },
+      {
         en: 'Planned next: NVIDIA Jetson edge deployment and a PLC emergency-stop signal.',
         uz: "Keyingi bosqich: NVIDIA Jetson'da ishga tushirish va PLC orqali avariya to'xtatish signali.",
       },
     ],
     results: [
+      { en: 'Precision 0.82 / recall 0.82 (box); 16.6 ms per frame on a T4 GPU.', uz: "Precision 0.82 / recall 0.82 (box); T4 GPU'da bir kadrga 16.6 ms." },
       { en: 'Box mAP50 0.83 and mask mAP50 0.78 on validation; weakest class “puncture” at 0.48.', uz: "Validatsiyada box mAP50 0.83, mask mAP50 0.78; eng zaif sinf «teshik» — 0.48." },
       { en: '1st place at the National AI Hackathon (Navoi); advanced to the Republic stage.', uz: "Milliy AI hakatoni (Navoiy)da 1-o'rin; Respublika bosqichiga chiqdi." },
     ],
@@ -191,7 +196,10 @@ export const projects: Project[] = [
     stack: ['Python', 'Ultralytics YOLO11', 'PyTorch', 'OpenCV', 'Streamlit', 'NVIDIA Jetson'],
     demo: 'https://beltguard.streamlit.app/',
     embed: 'https://beltguard.streamlit.app/?embed=true',
-    links: [{ label: 'Live demo (Streamlit)', href: 'https://beltguard.streamlit.app/' }],
+    links: [
+      { label: 'Live demo (Streamlit)', href: 'https://beltguard.streamlit.app/' },
+      { label: 'GitHub', href: 'https://github.com/sunnatillo91/belt_guard' },
+    ],
   },
   {
     slug: 'block-missingness-imputation',
