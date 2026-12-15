@@ -109,6 +109,14 @@ export const experience: Job[] = [
         en: 'Led quality control for manufacturing and managed cross-functional teams; earlier Manager of Standardization, Metrology and Certification.',
         uz: "Ishlab chiqarish sifat nazoratiga rahbarlik qildim va turli bo'lim jamoalarini boshqardim; undan oldin standartlashtirish, metrologiya va sertifikatlash bo'yicha menejer.",
       },
+      {
+        en: 'With the team, raised the plant\'s GM BIQS supplier-quality score from 48 to 90 points (GM audit; 86 required) through staff training and enforced work standards, for principal customer GM Uzbekistan (now UzAuto Motors).',
+        uz: "Jamoa bilan birga asosiy mijoz GM Uzbekistan (hozirgi UzAuto Motors) talab qilgan GM BIQS sifat ko'rsatkichini 48 balldan 90 ballga ko'tardik (GM auditi; talab — kamida 86 ball): xodimlarni o'qitish va ish standartlarini joriy etish orqali.",
+      },
+      {
+        en: 'Brought automotive-wire and battery-harness testing in-house (2020–2021): trained the lab on the GMW15626 standard and ran 20+ short- and long-term tests (some over four months), approved by a GM product engineer, replacing costly external ISO 6722 testing in South Korea and Germany.',
+        uz: "Avtomobil simlari va akkumulyator jgutlarini sinashni korxonaning o'z laboratoriyasiga olib kirdim (2020–2021): laboratoriya xodimlarini GMW15626 standarti bo'yicha o'qitdim, 20 dan ortiq qisqa va uzoq muddatli sinov (ayrimlari 4 oydan ortiq) o'tkazildi va GM mahsulot muhandisi tomonidan tasdiqlandi. Bu Janubiy Koreya va Germaniyadagi qimmat ISO 6722 sinovlari o'rnini bosdi.",
+      },
     ],
   },
   {
