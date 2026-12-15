@@ -114,6 +114,10 @@ export const experience: Job[] = [
         uz: "Jamoa bilan birga asosiy mijoz GM Uzbekistan (hozirgi UzAuto Motors) talab qilgan GM BIQS sifat ko'rsatkichini 48 balldan 90 ballga ko'tardik (GM auditi; talab — kamida 86 ball): xodimlarni o'qitish va ish standartlarini joriy etish orqali.",
       },
       {
+        en: '2020–2022, as an additional duty: Localization Projects Manager. The localization projects delivered measurable cost savings and earned a Certificate of Merit from Uzavtosanoat JSC.',
+        uz: "2020–2022 yillarda qo'shimcha vazifa sifatida mahalliylashtirish loyihalari bo'yicha menejer. Loyihalar iqtisodiy samara keltirgani uchun O'zavtosanoat AJ Faxriy yorlig'i bilan taqdirlandim.",
+      },
+      {
         en: 'Brought automotive-wire and battery-harness testing in-house (2020–2021): trained the lab on the GMW15626 standard and ran 20+ short- and long-term tests (some over four months), approved by a GM product engineer, replacing costly external ISO 6722 testing in South Korea and Germany.',
         uz: "Avtomobil simlari va akkumulyator jgutlarini sinashni korxonaning o'z laboratoriyasiga olib kirdim (2020–2021): laboratoriya xodimlarini GMW15626 standarti bo'yicha o'qitdim, 20 dan ortiq qisqa va uzoq muddatli sinov (ayrimlari 4 oydan ortiq) o'tkazildi va GM mahsulot muhandisi tomonidan tasdiqlandi. Bu Janubiy Koreya va Germaniyadagi qimmat ISO 6722 sinovlari o'rnini bosdi.",
       },

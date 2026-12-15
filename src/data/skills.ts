@@ -124,6 +124,7 @@ export const skillGroups: SkillGroup[] = [
       { name: { en: 'Quality control', uz: 'Sifat nazorati' }, since: 2019 },
       { name: { en: 'Automotive supplier quality (GM BIQS)', uz: 'Avtomobil yetkazib beruvchi sifati (GM BIQS)' }, since: 2018 },
       { name: { en: 'Lab testing to GMW15626 / ISO 6722', uz: "GMW15626 / ISO 6722 bo'yicha laboratoriya sinovlari" }, since: 2020 },
+      { name: { en: 'Localization project management', uz: 'Mahalliylashtirish loyihalarini boshqarish' }, since: 2020 },
       { name: { en: 'Staff training & work standards', uz: "Xodimlarni o'qitish va ish standartlari" }, since: 2018 },
     ],
   },
