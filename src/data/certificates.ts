@@ -21,6 +21,7 @@ export const certificates: Certificate[] = [
     },
     issuer: { en: 'Uzavtosanoat JSC (UzAuto)', uz: "O'zavtosanoat AJ (UzAuto)" },
     kind: { en: 'Award · notarized English translation', uz: 'Mukofot' },
+    date: { en: '2020', uz: '2020-yil' },
   },
   {
     slug: 'data-science',

@@ -132,7 +132,7 @@ export const experience: Job[] = [
 ];
 
 export const awards: L[] = [
-  { en: 'Certificate of Merit, Uzavtosanoat JSC: cost-effective localization projects at UzEraeCable', uz: "Faxriy yorliq, O'zavtosanoat AJ: UzEraeCable'da mahalliylashtirish loyihalarining iqtisodiy samarasi uchun" },
+  { en: 'Certificate of Merit, Uzavtosanoat JSC (2020): cost-effective localization projects at UzEraeCable', uz: "Faxriy yorliq, O'zavtosanoat AJ (2020): UzEraeCable'da mahalliylashtirish loyihalarining iqtisodiy samarasi uchun" },
   { en: '1st Place, National AI Hackathon (Navoi): BeltGuard; advanced to the Republic stage', uz: "1-o'rin, Milliy AI hakatoni (Navoiy): BeltGuard; Respublika bosqichiga chiqdi" },
   { en: 'Global-to-GBA Program: accepted with SuhbatScore.uz', uz: "Global-to-GBA dasturi: SuhbatScore.uz bilan qabul qilingan" },
   { en: 'Top 10, AI500 Hackathon: Obi-AI smart irrigation', uz: "Top 10, AI500 hakatoni: Obi-AI aqlli sug'orish" },
