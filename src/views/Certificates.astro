@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { certificates } from '../data/certificates';
+import { certificates, issuerName } from '../data/certificates';
 import { useT, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,16 +20,18 @@ const img = (slug: string, sm = false) => `/certificates/${slug}-${lang}${sm ? '
       {certificates.map((c) => (
         <article class="card cert">
           <button class="shot" type="button" data-full={img(c.slug)} data-alt={c.title[lang]} aria-label={`${t('certs.open')}: ${c.title[lang]}`}>
-            <img src={img(c.slug, true)} srcset={`${img(c.slug, true)} 800w, ${img(c.slug)} 1800w`} sizes="(max-width: 760px) 100vw, 540px" alt={`${c.issuer} — ${c.title[lang]}`} loading="lazy" decoding="async" width="800" height="565" />
+            <img src={img(c.slug, true)} srcset={`${img(c.slug, true)} 800w, ${img(c.slug)} 1800w`} sizes="(max-width: 760px) 100vw, 540px" alt={`${issuerName(c.issuer, lang)} — ${c.title[lang]}`} loading="lazy" decoding="async" width="800" height="565" />
             <span class="zoom mono">⤢ {t('certs.open')}</span>
           </button>
           <div class="body">
-            <div class="mono faint">{c.issuer} · {c.kind[lang]}</div>
+            <div class="mono faint">{issuerName(c.issuer, lang)} · {c.kind[lang]}</div>
             <h2>{c.title[lang]}</h2>
-            <div class="meta">
-              <span class="mono">{c.date[lang]}</span>
-              <span class="mono faint">{t('certs.id')}: {c.id}</span>
-            </div>
+            {(c.date || c.id) && (
+              <div class="meta">
+                {c.date && <span class="mono">{c.date[lang]}</span>}
+                {c.id && <span class="mono faint">{t('certs.id')}: {c.id}</span>}
+              </div>
+            )}
             {c.verify && <a class="btn btn-ghost small" href={c.verify} target="_blank" rel="noopener">✓ {t('certs.verify')} ↗</a>}
           </div>
         </article>

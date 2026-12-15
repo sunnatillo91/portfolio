@@ -5,14 +5,23 @@ import type { L } from '../i18n/ui';
 export interface Certificate {
   slug: string;
   title: L;
-  issuer: string;
+  issuer: string | L;
   kind: L;
-  date: L;
-  id: string;
+  date?: L;
+  id?: string;
   verify?: string;
 }
 
 export const certificates: Certificate[] = [
+  {
+    slug: 'merit',
+    title: {
+      en: 'Certificate of Merit: cost-effective localization projects at UzEraeCable',
+      uz: "Faxriy yorliq: UzEraeCable'da mahalliylashtirish loyihalarining iqtisodiy samarasi uchun",
+    },
+    issuer: { en: 'Uzavtosanoat JSC (UzAuto)', uz: "O'zavtosanoat AJ (UzAuto)" },
+    kind: { en: 'Award · notarized English translation', uz: 'Mukofot' },
+  },
   {
     slug: 'data-science',
     title: { en: 'Data Science and Artificial Intelligence', uz: "Data Science va sun'iy intellekt" },
@@ -32,3 +41,5 @@ export const certificates: Certificate[] = [
     verify: 'https://mohirdev.uz/certificate/verify?id=prac-b0312394',
   },
 ];
+
+export const issuerName = (i: string | L, lang: 'en' | 'uz') => (typeof i === 'string' ? i : i[lang]);
