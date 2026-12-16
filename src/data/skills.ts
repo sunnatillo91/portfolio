@@ -91,10 +91,10 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Claude', since: 2025 },
       { name: 'Claude Code' },
       { name: 'MCP', since: 2025 },
-      { name: 'Gemini' },
-      { name: 'ChatGPT' },
+      { name: 'Gemini', since: 2023 },
+      { name: 'ChatGPT', since: 2022 },
       { name: 'Apify' },
-      { name: 'VS Code' },
+      { name: 'VS Code', since: 2022 },
     ],
   },
   {
