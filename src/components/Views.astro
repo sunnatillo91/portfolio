@@ -1,0 +1,17 @@
+---
+// Ko'rishlar hisoblagichi. `hit` — shu sahifa ochilganda bitta qo'shadi (har brauzerdan bir marta).
+// `hit` bo'lmasa, faqat raqamni ko'rsatadi (ro'yxatlar uchun).
+import { useT, type Lang } from '../i18n/ui';
+interface Props { k: string; lang: Lang; hit?: boolean; compact?: boolean }
+const { k, lang, hit = false, compact = false } = Astro.props;
+const t = useT(lang);
+---
+<span class:list={['views', 'mono', { compact }]} data-view-key={k} data-view-hit={hit ? '1' : undefined} title={t('views.title')}>
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+  <b data-view-count>—</b>{!compact && <span class="lbl">{t('views.reads')}</span>}
+</span>
+<style>
+  .views { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--ink-3); white-space: nowrap; }
+  .views b { color: var(--ink-2); font-weight: 600; }
+  .views svg { flex: none; }
+</style>

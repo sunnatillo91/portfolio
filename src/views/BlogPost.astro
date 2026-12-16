@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { render } from 'astro:content';
 import { formatDate, type Post } from '../lib/blog';
 import { localize, useT, type Lang } from '../i18n/ui';
+import Views from '../components/Views.astro';
 interface Props { lang: Lang; post: Post }
 const { lang, post } = Astro.props;
 const t = useT(lang);
@@ -13,6 +14,7 @@ const { Content } = await render(post);
     <a class="mono back" href={localize('/blog', lang)}>← {t('blog.back')}</a>
     <header>
       <div class="eyebrow">{formatDate(post.data.date, lang)}</div>
+      <div class="vrow"><Views k={`blog:${post.slug}`} lang={lang} hit /></div>
       <h1>{post.data.title}</h1>
       <p class="muted lead">{post.data.description}</p>
       <div class="meta-row">
@@ -33,6 +35,7 @@ const { Content } = await render(post);
   .back { text-decoration: none; color: var(--ink-3); }
   header { margin: 28px 0 24px; max-width: 760px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
   .lead { font-size: 1.12rem; }
+  .vrow { margin: -6px 0 10px; }
   .meta-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
   .li { color: #0a66c2; text-decoration: none; font-size: 0.8rem; }
   :global([data-theme='dark']) .li { color: #70b5f9; }

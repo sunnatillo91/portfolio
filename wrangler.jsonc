@@ -1,12 +1,24 @@
 {
   // Cloudflare Worker nomi — sayt manzili: https://<name>.<akkaunt-subdomeni>.workers.dev
   "name": "sunnatillo",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    // Faqat /api/* so'rovlari Worker kodiga boradi, qolgani to'g'ridan-to'g'ri statik fayllar
+    "run_worker_first": ["/api/*"]
+  },
+  // Ko'rishlar hisoblagichi bazasi (Cloudflare D1, bepul tarif)
+  "d1_databases": [
+    {
+      "binding": "VIEWS",
+      "database_name": "sunnatillo-views",
+      "database_id": "5cddb457-81bd-431d-a77c-e43f28987e8c"
+    }
+  ]
 }

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getPosts, formatDate } from '../lib/blog';
 import { localize, useT, type Lang } from '../i18n/ui';
+import Views from '../components/Views.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
@@ -22,7 +23,7 @@ const posts = await getPosts(lang);
         {posts.map((p) => (
           <li>
             <a href={localize(`/blog/${p.slug}`, lang)}>
-              <span class="mono faint">{formatDate(p.data.date, lang)}</span>
+              <span class="meta"><span class="mono faint">{formatDate(p.data.date, lang)}</span><Views k={`blog:${p.slug}`} lang={lang} compact /></span>
               <span>
                 <span class="pt">{p.data.title}</span>
                 <span class="muted d">{p.data.description}</span>
@@ -39,6 +40,7 @@ const posts = await getPosts(lang);
   .lead { font-size: 1.1rem; }
   .posts { list-style: none; padding: 0; margin: 0; }
   .posts a { display: grid; grid-template-columns: 140px 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .meta { display: flex; flex-direction: column; gap: 4px; }
   .pt { display: block; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
   .d { display: block; font-size: 0.95rem; margin-top: 4px; }
   @media (max-width: 640px) { .posts a { grid-template-columns: 1fr; gap: 4px; } }

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tile from '../components/Tile.astro';
+import Views from '../components/Views.astro';
 import { SITE } from '../site.config';
 import { projects, groups } from '../data/projects';
 import { localize, useT, type Lang } from '../i18n/ui';
@@ -43,6 +44,7 @@ const byGroup = groups
             <div class="pills">
               <span class="pill" data-s={p.status}>{t(`status.${p.status}` as any)}</span>
               <span class="mono faint">{p.year}</span>
+              <Views k={`project:${p.slug}`} lang={lang} compact />
             </div>
           </div>
         </a>
